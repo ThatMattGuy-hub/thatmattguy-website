@@ -2,7 +2,6 @@ import Hero from '@/components/home/Hero'
 import Marquee from '@/components/anim/Marquee'
 import ServicesStrip from '@/components/home/ServicesStrip'
 import Approach from '@/components/home/Approach'
-import Work from '@/components/home/Work'
 import Process from '@/components/home/Process'
 import { pageMeta } from '@/lib/seo'
 
@@ -32,7 +31,6 @@ export default function HomePage() {
       <Marquee items={marqueeItems} className="border-t border-line py-8" />
       <ServicesStrip />
       <Approach />
-      <Work />
       <Process />
     </>
   )

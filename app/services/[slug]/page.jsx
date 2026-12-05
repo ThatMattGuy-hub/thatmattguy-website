@@ -1,12 +1,16 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
-import { services, site } from '@/lib/data'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { services, site, processSteps } from '@/lib/data'
+import { serviceDetails } from '@/lib/content/services'
+import { industries } from '@/lib/content/industries'
+import { locations } from '@/lib/content/locations'
 import PageHeader from '@/components/PageHeader'
 import Reveal from '@/components/anim/Reveal'
 import TextReveal from '@/components/anim/TextReveal'
 import Magnetic from '@/components/Magnetic'
-import { pageMeta, faqJsonLd } from '@/lib/seo'
+import { Breadcrumb, CheckList, ContentSections, FaqSection, LinkList } from '@/components/sections'
+import { pageMeta, faqJsonLd, breadcrumbJsonLd } from '@/lib/seo'
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }))
@@ -26,6 +30,8 @@ export default function ServicePage({ params }) {
   const service = services.find((s) => s.slug === params.slug)
   if (!service) notFound()
 
+  const details = serviceDetails[service.slug]
+  const faqs = [...service.faqs, ...details.faqs]
   const others = services.filter((s) => s.slug !== service.slug)
 
   const jsonLd = [
@@ -43,16 +49,12 @@ export default function ServicePage({ params }) {
       },
       areaServed: ['Ribble Valley', 'Lancashire', 'North West England'],
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-        { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
-        { '@type': 'ListItem', position: 3, name: service.title, item: `${site.url}/services/${service.slug}` },
-      ],
-    },
-    faqJsonLd(service.faqs),
+    breadcrumbJsonLd([
+      { name: 'Home', path: '' },
+      { name: 'Services', path: '/services' },
+      { name: service.title, path: `/services/${service.slug}` },
+    ]),
+    faqJsonLd(faqs),
   ]
 
   return (
@@ -64,13 +66,13 @@ export default function ServicePage({ params }) {
 
       <PageHeader
         eyebrow={
-          <>
-            <Link href="/" className="transition-colors hover:text-char">Home</Link>
-            {' / '}
-            <Link href="/services" className="transition-colors hover:text-char">Services</Link>
-            {' / '}
-            {service.index}
-          </>
+          <Breadcrumb
+            items={[
+              { href: '/', label: 'Home' },
+              { href: '/services', label: 'Services' },
+            ]}
+            current={service.index}
+          />
         }
         title={service.title}
         intro={service.long}
@@ -94,34 +96,94 @@ export default function ServicePage({ params }) {
             </Magnetic>
           </div>
 
-          <Reveal as="ul" stagger={0.07} className="space-y-px overflow-hidden rounded-2xl border border-line bg-line">
-            {service.deliverables.map((item) => (
-              <li key={item} className="flex items-start gap-3 bg-mist p-5">
-                <Check size={18} className="mt-0.5 shrink-0 text-accent" />
-                <span className="text-muted">{item}</span>
+          <CheckList items={service.deliverables} />
+        </div>
+      </section>
+
+      <div className="border-t border-line">
+        <ContentSections sections={details.sections} />
+      </div>
+
+      {/* Who it's for */}
+      <section className="py-20 sm:py-28">
+        <div className="container-site grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p className="eyebrow mb-4">Who it&apos;s for</p>
+            <TextReveal as="h2" className="heading-md text-char">
+              A good fit if this sounds familiar.
+            </TextReveal>
+          </div>
+          <CheckList items={details.audience} />
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="border-t border-line bg-mist py-20 sm:py-28">
+        <div className="container-site">
+          <p className="eyebrow mb-4">Process</p>
+          <TextReveal as="h2" className="heading-md max-w-2xl text-char">
+            From first chat to launch day.
+          </TextReveal>
+          <Reveal as="ol" stagger={0.1} className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step) => (
+              <li key={step.step} className="card-soft !p-6">
+                <span className="font-mono text-sm text-accent">{step.step}</span>
+                <h3 className="mt-4 font-display text-base font-bold text-char">{step.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted">{step.description}</p>
               </li>
             ))}
           </Reveal>
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="border-t border-line bg-mist py-20 sm:py-28">
-        <div className="container-site">
-          <p className="eyebrow mb-4">FAQs</p>
-          <TextReveal as="h2" className="heading-md max-w-xl text-char">
-            Questions, answered straight.
-          </TextReveal>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {service.faqs.map((faq) => (
-              <Reveal key={faq.q}>
-                <div className="card-soft h-full">
-                  <h3 className="font-display text-lg font-bold text-char">{faq.q}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{faq.a}</p>
-                </div>
+      {/* Pricing */}
+      <section className="py-20 sm:py-28">
+        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+          <div>
+            <p className="eyebrow mb-4">Pricing</p>
+            <TextReveal as="h2" className="heading-md text-char">
+              What it costs.
+            </TextReveal>
+          </div>
+          <div className="space-y-6">
+            {details.pricing.map((para) => (
+              <Reveal key={para}>
+                <p className="leading-relaxed text-muted">{para}</p>
               </Reveal>
             ))}
+            <Link href="/services" className="link-underline text-sm text-char">
+              See all packages and pricing
+            </Link>
           </div>
+        </div>
+      </section>
+
+      <FaqSection faqs={faqs} className="border-t border-line bg-mist" />
+
+      <LinkList
+        eyebrow="Industries"
+        heading={`${service.title} for your sector.`}
+        items={details.industries
+          .map((slug) => industries.find((i) => i.slug === slug))
+          .map((i) => ({ href: `/industries/${i.slug}`, label: i.name, text: i.summary }))}
+      />
+
+      {/* Areas */}
+      <section className="border-t border-line bg-mist py-20 sm:py-28">
+        <div className="container-site">
+          <p className="eyebrow mb-6">Where we work</p>
+          <ul className="flex flex-wrap gap-3">
+            {locations.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/locations/${l.slug}`}
+                  className="inline-block rounded-full border border-line bg-white px-5 py-2.5 text-sm text-char transition-colors hover:border-accent hover:text-accent"
+                >
+                  {l.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -155,4 +217,3 @@ export default function ServicePage({ params }) {
     </>
   )
 }
-

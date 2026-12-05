@@ -9,7 +9,7 @@ import Magnetic from '@/components/Magnetic'
 const links = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/portfolio', label: 'Work' },
+  { href: '/industries', label: 'Industries' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]

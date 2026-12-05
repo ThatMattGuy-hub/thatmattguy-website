@@ -1,7 +1,9 @@
 import { site, services } from '@/lib/data'
+import { locations } from '@/lib/content/locations'
+import { industries } from '@/lib/content/industries'
 
 export default function sitemap() {
-  const staticRoutes = ['', '/services', '/about', '/portfolio', '/contact', '/privacy', '/terms'].map(
+  const staticRoutes = ['', '/services', '/industries', '/locations', '/about', '/contact', '/privacy', '/terms'].map(
     (route) => ({
       url: `${site.url}${route}`,
       lastModified: new Date(),
@@ -17,5 +19,15 @@ export default function sitemap() {
     priority: 0.7,
   }))
 
-  return [...staticRoutes, ...serviceRoutes]
+  const landingRoutes = [
+    ...industries.map((i) => `/industries/${i.slug}`),
+    ...locations.map((l) => `/locations/${l.slug}`),
+  ].map((route) => ({
+    url: `${site.url}${route}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
+
+  return [...staticRoutes, ...serviceRoutes, ...landingRoutes]
 }

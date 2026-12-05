@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { site, services } from '@/lib/data'
+import { locations } from '@/lib/content/locations'
+import { industries } from '@/lib/content/industries'
 import Magnetic from '@/components/Magnetic'
 
 export default function Footer() {
@@ -23,7 +25,7 @@ export default function Footer() {
         </Magnetic>
       </div>
 
-      <div className="container-site grid grid-cols-1 gap-10 border-t border-line py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-site grid grid-cols-1 gap-10 border-t border-line py-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <div>
           <p className="font-display text-lg font-bold text-char">
             That<span className="text-accent">Matt</span>Guy
@@ -40,7 +42,8 @@ export default function Footer() {
             {[
               { href: '/', label: 'Home' },
               { href: '/services', label: 'Services' },
-              { href: '/portfolio', label: 'Work' },
+              { href: '/industries', label: 'Industries' },
+              { href: '/locations', label: 'Areas' },
               { href: '/about', label: 'About' },
               { href: '/contact', label: 'Contact' },
             ].map((l) => (
@@ -63,6 +66,38 @@ export default function Footer() {
                   className="text-muted transition-colors hover:text-accent"
                 >
                   {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Industries</h2>
+          <ul className="space-y-2.5 text-sm">
+            {industries.map((i) => (
+              <li key={i.slug}>
+                <Link
+                  href={`/industries/${i.slug}`}
+                  className="text-muted transition-colors hover:text-accent"
+                >
+                  {i.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Areas</h2>
+          <ul className="space-y-2.5 text-sm">
+            {locations.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/locations/${l.slug}`}
+                  className="text-muted transition-colors hover:text-accent"
+                >
+                  Web design {l.name}
                 </Link>
               </li>
             ))}
