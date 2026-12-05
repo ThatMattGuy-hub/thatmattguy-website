@@ -5,13 +5,14 @@ import Reveal from '@/components/anim/Reveal'
 import TextReveal from '@/components/anim/TextReveal'
 import Magnetic from '@/components/Magnetic'
 import { processSteps } from '@/lib/data'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = {
-  title: 'About',
+export const metadata = pageMeta({
+  title: 'About Our Ribble Valley Web Studio',
   description:
-    'ThatMattGuy is a web design & development studio in the Ribble Valley with 7+ years of professional experience, delivering websites, web applications and automation for businesses across the North West.',
-  alternates: { canonical: '/about' },
-}
+    'ThatMattGuy is a Ribble Valley web design & development studio with 7+ years of experience building websites, web apps and automation for North West businesses.',
+  path: '/about',
+})
 
 const values = [
   {
@@ -54,8 +55,11 @@ export default function AboutPage() {
             </Reveal>
             <Reveal>
               <p className="leading-relaxed text-muted">
-                The studio is built on 7+ years of professional experience designing and developing
-                websites, web applications and automation tools — work that has streamlined operations,
+                The studio is built on 7+ years of professional experience{' '}
+                <Link href="/services/web-design" className="text-char underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent">designing</Link> and{' '}
+                <Link href="/services/web-development" className="text-char underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent">developing</Link> websites,{' '}
+                <Link href="/services/web-applications" className="text-char underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent">web applications</Link> and{' '}
+                <Link href="/services/automation" className="text-char underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent">automation tools</Link> — work that has streamlined operations,
                 improved performance and driven growth for established businesses. That same engineering
                 discipline now goes into every client project, whatever the size.
               </p>

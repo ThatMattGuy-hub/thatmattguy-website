@@ -1,12 +1,13 @@
 import PageHeader from '@/components/PageHeader'
 import { site } from '@/lib/data'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Terms & Conditions',
   description:
     'Terms and Conditions for ThatMattGuy web design and automation services. Read our service terms, payment policies, and client responsibilities.',
-  alternates: { canonical: '/terms' },
-}
+  path: '/terms',
+})
 
 const lastUpdated = '10th October 2025'
 

@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Sitemap</h3>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Sitemap</h2>
           <ul className="space-y-2.5 text-sm">
             {[
               { href: '/', label: 'Home' },
@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Services</h3>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Services</h2>
           <ul className="space-y-2.5 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
@@ -70,7 +70,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Contact</h3>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-faint">Contact</h2>
           <ul className="space-y-2.5 text-sm text-muted">
             <li>
               <a href={`mailto:${site.email}`} className="transition-colors hover:text-accent">

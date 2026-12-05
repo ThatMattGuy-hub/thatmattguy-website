@@ -36,11 +36,9 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_GB',
-    url: site.url,
     siteName: site.name,
     title: 'ThatMattGuy — Web Design & Development Studio',
     description: site.description,
-    images: [{ url: '/Logo.png', width: 512, height: 512, alt: 'ThatMattGuy' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -51,13 +49,19 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+  },
 }
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': `${site.url}/#business`,
   name: site.name,
   url: site.url,
+  logo: `${site.url}/Logo.png`,
+  image: `${site.url}/opengraph-image.png`,
   email: site.email,
   telephone: site.phone,
   description: site.description,

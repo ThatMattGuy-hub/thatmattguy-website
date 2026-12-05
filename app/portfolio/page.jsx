@@ -5,13 +5,14 @@ import Reveal from '@/components/anim/Reveal'
 import TextReveal from '@/components/anim/TextReveal'
 import Magnetic from '@/components/Magnetic'
 import Work from '@/components/home/Work'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Work & Portfolio',
+export const metadata = pageMeta({
+  title: 'Web Design Portfolio & Work',
   description:
-    "View ThatMattGuy's web design and development work — high-performance websites, e-commerce and web applications for businesses in the Ribble Valley & North West UK.",
-  alternates: { canonical: '/portfolio' },
-}
+    "View ThatMattGuy's web design and development work — high-performance websites, e-commerce and web apps for Ribble Valley & North West businesses.",
+  path: '/portfolio',
+})
 
 const expectations = [
   'Full website screenshots and live demos',
@@ -82,11 +83,18 @@ export default function PortfolioPage() {
               competitive pricing of a growing studio.
             </p>
           </Reveal>
-          <Magnetic className="mt-10 inline-block">
-            <Link href="/contact" className="btn-primary">
-              Start your project <ArrowRight size={18} />
-            </Link>
-          </Magnetic>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Magnetic>
+              <Link href="/contact" className="btn-primary">
+                Start your project <ArrowRight size={18} />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link href="/services" className="btn-ghost">
+                Services &amp; pricing
+              </Link>
+            </Magnetic>
+          </div>
         </div>
       </section>
     </>

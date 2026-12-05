@@ -4,13 +4,14 @@ import PageHeader from '@/components/PageHeader'
 import Reveal from '@/components/anim/Reveal'
 import TextReveal from '@/components/anim/TextReveal'
 import ContactForm from '@/components/ContactForm'
+import { pageMeta, faqJsonLd } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Contact',
+export const metadata = pageMeta({
+  title: 'Contact Us — Free Consultation',
   description:
     'Get in touch with ThatMattGuy for web design, development and automation in the Ribble Valley & North West UK. Free consultation, response within 1 business day.',
-  alternates: { canonical: '/contact' },
-}
+  path: '/contact',
+})
 
 const contactInfo = [
   { icon: Mail, title: 'Email', value: site.email, link: `mailto:${site.email}` },
@@ -33,6 +34,10 @@ const faqs = [
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
+      />
       <PageHeader
         eyebrow="Contact"
         title="Let's talk about your project."
@@ -48,7 +53,7 @@ export default function ContactPage() {
                 <div key={item.title} className="flex items-start gap-4">
                   <item.icon size={22} className="mt-1 shrink-0 text-accent" />
                   <div>
-                    <h2 className="font-mono text-xs uppercase tracking-widest text-faint">{item.title}</h2>
+                    <p className="font-mono text-xs uppercase tracking-widest text-faint">{item.title}</p>
                     {item.link ? (
                       <a href={item.link} className="link-underline mt-1 inline-block text-char transition-colors hover:text-accent">
                         {item.value}
@@ -63,7 +68,7 @@ export default function ContactPage() {
 
             <Reveal>
               <div className="card-soft mt-12 border-l-2 border-l-accent">
-                <h3 className="font-display text-base font-bold text-char">Free consultation</h3>
+                <h2 className="font-display text-base font-bold text-char">Free consultation</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   15–30 minutes to talk through your goals, see if we&apos;re a good fit, and get an
                   honest steer on cost — no commitment required.

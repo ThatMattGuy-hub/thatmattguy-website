@@ -13,9 +13,17 @@ export default function NotFound() {
       <p className="body-lg mt-6 max-w-md">
         This page doesn&apos;t exist — but plenty of good ones do.
       </p>
-      <Link href="/" className="btn-primary mt-10">
-        <ArrowLeft size={18} /> Back home
-      </Link>
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <Link href="/" className="btn-primary">
+          <ArrowLeft size={18} /> Back home
+        </Link>
+        <Link href="/services" className="btn-ghost">
+          Services
+        </Link>
+        <Link href="/contact" className="btn-ghost">
+          Contact
+        </Link>
+      </div>
     </section>
   )
 }

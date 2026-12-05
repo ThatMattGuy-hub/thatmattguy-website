@@ -1,12 +1,13 @@
 import PageHeader from '@/components/PageHeader'
 import { site } from '@/lib/data'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Privacy Policy',
   description:
     'Privacy Policy for ThatMattGuy. Learn how we collect, use, and protect your personal information when you use our web design and automation services.',
-  alternates: { canonical: '/privacy' },
-}
+  path: '/privacy',
+})
 
 const lastUpdated = '10th October 2025'
 

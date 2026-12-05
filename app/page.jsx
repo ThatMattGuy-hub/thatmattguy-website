@@ -4,13 +4,15 @@ import ServicesStrip from '@/components/home/ServicesStrip'
 import Approach from '@/components/home/Approach'
 import Work from '@/components/home/Work'
 import Process from '@/components/home/Process'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'ThatMattGuy — Web Design & Development Studio, Ribble Valley',
   description:
-    'Creative web design & development studio in the Ribble Valley. High-performance websites, e-commerce, web apps and AI automation for businesses across the North West.',
-  alternates: { canonical: '/' },
-}
+    'Web design & development studio in the Ribble Valley. High-performance websites, e-commerce, web apps and AI automation for North West businesses.',
+  path: '/',
+  absolute: true,
+})
 
 const marqueeItems = [
   'Web Design',

@@ -6,6 +6,7 @@ import PageHeader from '@/components/PageHeader'
 import Reveal from '@/components/anim/Reveal'
 import TextReveal from '@/components/anim/TextReveal'
 import Magnetic from '@/components/Magnetic'
+import { pageMeta, faqJsonLd } from '@/lib/seo'
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }))
@@ -14,11 +15,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const service = services.find((s) => s.slug === params.slug)
   if (!service) return {}
-  return {
+  return pageMeta({
     title: `${service.title} — Ribble Valley & North West`,
-    description: service.description,
-    alternates: { canonical: `/services/${service.slug}` },
-  }
+    description: `${service.description} Ribble Valley & North West UK.`,
+    path: `/services/${service.slug}`,
+  })
 }
 
 export default function ServicePage({ params }) {
@@ -27,19 +28,32 @@ export default function ServicePage({ params }) {
 
   const others = services.filter((s) => s.slug !== service.slug)
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    description: service.description,
-    url: `${site.url}/services/${service.slug}`,
-    provider: {
-      '@type': 'ProfessionalService',
-      name: site.name,
-      url: site.url,
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: service.title,
+      description: service.description,
+      url: `${site.url}/services/${service.slug}`,
+      provider: {
+        '@type': 'ProfessionalService',
+        '@id': `${site.url}/#business`,
+        name: site.name,
+        url: site.url,
+      },
+      areaServed: ['Ribble Valley', 'Lancashire', 'North West England'],
     },
-    areaServed: ['Ribble Valley', 'Lancashire', 'North West England'],
-  }
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
+        { '@type': 'ListItem', position: 3, name: service.title, item: `${site.url}/services/${service.slug}` },
+      ],
+    },
+    faqJsonLd(service.faqs),
+  ]
 
   return (
     <>
@@ -48,7 +62,19 @@ export default function ServicePage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <PageHeader eyebrow={`Service ${service.index}`} title={service.title} intro={service.long} />
+      <PageHeader
+        eyebrow={
+          <>
+            <Link href="/" className="transition-colors hover:text-char">Home</Link>
+            {' / '}
+            <Link href="/services" className="transition-colors hover:text-char">Services</Link>
+            {' / '}
+            {service.index}
+          </>
+        }
+        title={service.title}
+        intro={service.long}
+      />
 
       {/* Deliverables */}
       <section className="py-20 sm:py-28">

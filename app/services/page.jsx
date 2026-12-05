@@ -5,13 +5,14 @@ import PageHeader from '@/components/PageHeader'
 import Reveal from '@/components/anim/Reveal'
 import TextReveal from '@/components/anim/TextReveal'
 import Magnetic from '@/components/Magnetic'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Services & Pricing',
+export const metadata = pageMeta({
+  title: 'Web Design Services & Pricing',
   description:
-    'Web design, development, e-commerce, AI automation and web applications for businesses in the Ribble Valley & North West UK. Websites from £595 with transparent pricing.',
-  alternates: { canonical: '/services' },
-}
+    'Web design, development, e-commerce, AI automation and web apps in the Ribble Valley & North West UK. Websites from £595 with transparent pricing.',
+  path: '/services',
+})
 
 const included = [
   'Mobile-responsive design',
