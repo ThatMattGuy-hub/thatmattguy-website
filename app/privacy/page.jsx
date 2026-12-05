@@ -9,7 +9,7 @@ export const metadata = pageMeta({
   path: '/privacy',
 })
 
-const lastUpdated = '10th October 2025'
+const lastUpdated = '5th December 2026'
 
 export default function PrivacyPage() {
   return (
@@ -46,13 +46,19 @@ export default function PrivacyPage() {
               <li>Any other information you choose to provide in communications</li>
             </ul>
             <h3>Automatically Collected Information</h3>
-            <p>When you visit our website, we may automatically collect:</p>
+            <p>
+              When you visit our website, our hosting provider automatically records standard
+              technical information in its server logs, for security and reliability:
+            </p>
             <ul>
               <li>IP address and browser type</li>
-              <li>Pages visited and time spent on pages</li>
+              <li>Pages requested and the time of the request</li>
               <li>Referring website addresses</li>
               <li>Device information (type, operating system)</li>
             </ul>
+            <p>
+              We do not use analytics or advertising tools to track how you use this website.
+            </p>
           </div>
 
           <div>
@@ -62,25 +68,31 @@ export default function PrivacyPage() {
               <li><strong className="text-char">Service Delivery:</strong> To provide web design, development, and automation services</li>
               <li><strong className="text-char">Communication:</strong> To respond to your inquiries and provide customer support</li>
               <li><strong className="text-char">Project Management:</strong> To understand your requirements and deliver tailored solutions</li>
-              <li><strong className="text-char">Website Improvement:</strong> To analyze how visitors use our website and improve user experience</li>
+              <li><strong className="text-char">Website Security:</strong> To keep our website secure and working properly</li>
               <li><strong className="text-char">Legal Compliance:</strong> To comply with legal obligations and protect our rights</li>
             </ul>
           </div>
 
-          <div>
-            <h2>Cookies and Tracking</h2>
+          <div id="cookies" className="scroll-mt-28">
+            <h2>Cookie Policy</h2>
             <p>
-              Our website may use cookies and similar tracking technologies to enhance your browsing
-              experience. Cookies are small text files stored on your device that help us:
+              Cookies are small text files that a website can store on your device. This website
+              does not set any cookies of its own, and we do not use analytics, advertising or
+              tracking cookies. For that reason we do not show a cookie consent banner.
             </p>
-            <ul>
-              <li>Remember your preferences</li>
-              <li>Understand how you use our website</li>
-              <li>Improve website functionality</li>
-            </ul>
+            <h3>Third-Party Content</h3>
             <p>
-              You can control cookies through your browser settings. However, disabling cookies may
-              affect website functionality.
+              Our contact page includes an embedded Google Map. When you load that page, Google may
+              set its own cookies and collect information such as your IP address, in line with
+              Google&apos;s privacy policy. We do not have access to that information.
+            </p>
+            <p>
+              You can block or delete cookies at any time through your browser settings. Doing so
+              will not affect how this website works.
+            </p>
+            <p>
+              If we introduce cookies in future, for example to measure visitor numbers, we will
+              update this policy and ask for your consent where the law requires it.
             </p>
           </div>
 
@@ -91,7 +103,7 @@ export default function PrivacyPage() {
               your information with:
             </p>
             <ul>
-              <li><strong className="text-char">Service Providers:</strong> Trusted third-party services that help us operate our website (e.g., hosting providers, analytics tools)</li>
+              <li><strong className="text-char">Service Providers:</strong> Trusted third-party services that help us operate our website, such as our hosting provider and the service that delivers messages sent through our contact form</li>
               <li><strong className="text-char">Legal Requirements:</strong> When required by law or to protect our legal rights</li>
               <li><strong className="text-char">Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets</li>
             </ul>

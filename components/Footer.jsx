@@ -129,6 +129,9 @@ export default function Footer() {
           <Link href="/privacy" className="transition-colors hover:text-accent">
             Privacy
           </Link>
+          <Link href="/privacy#cookies" className="transition-colors hover:text-accent">
+            Cookie Policy
+          </Link>
           <Link href="/terms" className="transition-colors hover:text-accent">
             Terms
           </Link>
